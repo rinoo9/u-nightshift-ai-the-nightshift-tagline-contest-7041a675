@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """The Nightshift Tagline Contest — make.fun entry.
 
 Writes one tagline of under fifteen words for Nightshift, the agent that
