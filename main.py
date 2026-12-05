@@ -8,6 +8,7 @@ input, no randomness, no network.
 """
 
 import os
+import sys
 
 LINE = (
     "Nightshift counts every real x402 agent payment on-chain, "
@@ -58,11 +59,13 @@ def log_stats(line: str) -> None:
     os.write(2, message.encode("utf-8"))
 
 
-def main() -> None:
+def main(argv=None) -> None:
+    """Write the tagline, to argv[1] when given, else /output/entry.txt."""
+    path = argv[1] if argv and len(argv) > 1 else "/output/entry.txt"
     line = validate_line(LINE)
     log_stats(line)
-    write_entry(line)
+    write_entry(line, path)
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv)
