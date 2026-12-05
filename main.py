@@ -19,6 +19,7 @@ def validate_line(line: str) -> str:
     assert 1 <= len(line) <= 100, "line must be 1-100 characters"
     assert "\n" not in line and "\r" not in line, "line must be a single line"
     assert line.strip() == line and line, "line must not be only whitespace"
+    assert word_count(line) < 15, "tagline must be under fifteen words"
     return line
 
 
@@ -58,7 +59,6 @@ def log_stats(line: str) -> None:
 
 def main() -> None:
     line = validate_line(LINE)
-    assert word_count(line) < 15, "tagline must be under fifteen words"
     log_stats(line)
     write_entry(line)
 
